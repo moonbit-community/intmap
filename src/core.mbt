@@ -258,7 +258,7 @@ test "intmap insert and lookup" {
     foo[i] == i
   }
 
-  @qcheck.quick_check(@qcheck.Arrow(prop_insert_lookup_identity))
+  @qcheck.check(prop_insert_lookup_identity)
 }
 
 ///|
