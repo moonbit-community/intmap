@@ -15,11 +15,12 @@ type Prefix = UInt32
 type Mask = UInt32 // Mask must be 2 ^ n
 
 ///|
+#derive(Debug)
 enum IntMap[T] {
   Empty
   Leaf(key~ : Key, value~ : T)
   Branch(prefix~ : Prefix, mask~ : Mask, left~ : IntMap[T], right~ : IntMap[T])
-} derive(Debug)
+}
 
 ///|
 pub fn[T] IntMap::empty() -> IntMap[T] {
@@ -63,7 +64,7 @@ fn UInt32::to_hex_str(self : UInt32) -> String {
   let table = [
     '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F',
   ]
-  let buf = StringBuilder(size_hint=8)
+  let buf = StringBuilder(capacity=8)
   for i = 0; i < 8; i = i + 1 {
     let r = n & 0x0000000F
     buf.write_char(table[r.reinterpret_as_int()])

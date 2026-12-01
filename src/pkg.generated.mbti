@@ -11,7 +11,8 @@ import {
 // Errors
 
 // Types and methods
-type IntMap[T] derive(@debug.Debug)
+#derive(@debug.Debug)
+type IntMap[T]
 pub fn[T : Add] IntMap::add(Self[T], Self[T]) -> Self[T]
 pub fn[T] IntMap::each(Self[T], (Int32, T) -> Unit raise?) -> Unit raise?
 pub fn[T] IntMap::empty() -> Self[T]
