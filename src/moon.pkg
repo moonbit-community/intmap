@@ -1,5 +1,5 @@
 import {
-  "moonbitlang/quickcheck" @qcheck,
+  "moonbitlang/core/quickcheck" @qcheck,
   "moonbitlang/core/debug",
   "moonbitlang/core/hashmap",
   "moonbitlang/core/int",
