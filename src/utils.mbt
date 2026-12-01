@@ -61,7 +61,7 @@ pub fn[T] IntMap::to_hashmap(self : IntMap[T]) -> @hashmap.HashMap[Int32, T] {
 ///|
 pub fn[T] IntMap::keys(self : IntMap[T]) -> Iter[Int32] {
   let stack = [self]
-  Iter::new(fn() {
+  Iter(fn() {
     while true {
       if stack.pop() is Some(node) {
         match node {
@@ -85,7 +85,7 @@ pub fn[T] IntMap::keys(self : IntMap[T]) -> Iter[Int32] {
 ///|
 pub fn[T] IntMap::values(self : IntMap[T]) -> Iter[T] {
   let stack = [self]
-  Iter::new(fn() {
+  Iter(fn() {
     while true {
       if stack.pop() is Some(node) {
         match node {
@@ -109,7 +109,7 @@ pub fn[T] IntMap::values(self : IntMap[T]) -> Iter[T] {
 ///|
 pub fn[T] IntMap::iter(self : IntMap[T]) -> Iter[(Int32, T)] {
   let stack = [self]
-  Iter::new(fn() {
+  Iter(fn() {
     while true {
       if stack.pop() is Some(node) {
         match node {
@@ -133,25 +133,27 @@ pub fn[T] IntMap::iter(self : IntMap[T]) -> Iter[(Int32, T)] {
 ///|
 pub fn[T] IntMap::iter2(self : IntMap[T]) -> Iter2[Int32, T] {
   let stack = [self]
-  Iter2::new(fn() {
-    while true {
-      if stack.pop() is Some(node) {
-        match node {
-          Empty => continue
-          Leaf(key~, value~) => return Some((key, value))
-          Branch(left~, right~, ..) => {
-            stack.push(right)
-            stack.push(left)
-            continue
+  Iter2(
+    Iter(fn() {
+      while true {
+        if stack.pop() is Some(node) {
+          match node {
+            Empty => continue
+            Leaf(key~, value~) => return Some((key, value))
+            Branch(left~, right~, ..) => {
+              stack.push(right)
+              stack.push(left)
+              continue
+            }
           }
+        } else {
+          return None
         }
-      } else {
-        return None
+      } nobreak {
+        abort("impossible")
       }
-    } nobreak {
-      abort("impossible")
-    }
-  })
+    }),
+  )
 }
 
 ///|
