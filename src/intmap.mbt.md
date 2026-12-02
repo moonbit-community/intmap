@@ -64,7 +64,7 @@ enum PatriciaTree[T] {
     prefix~ : UInt32,
     mask~ : UInt32,
     left~ : PatriciaTree[T],
-    right~ : PatriciaTree[T]
+    right~ : PatriciaTree[T],
   )
 }
 
